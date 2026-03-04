@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Plus — Ingliz tili o'rganish</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --card2: #1c2128;
+  --border: rgba(255,255,255,0.07);
+  --blue: #58a6ff;
+  --green: #3fb950;
+  --orange: #f78166;
+  --purple: #bc8cff;
+  --yellow: #e3b341;
+  --pink: #ff7eb3;
+  --text: #e6edf3;
+  --muted: rgba(230,237,243,0.45);
+  --sans: 'Nunito', sans-serif;
+  --mono: 'Fira Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  padding: 16px 20px 12px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+.logo .e { color: var(--blue); }
+.logo .p { color: var(--green); }
+.logo .rest { color: var(--text); }
+.xp-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(227,179,65,0.15); border: 1px solid rgba(227,179,65,0.3);
+  padding: 5px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; color: var(--yellow);
+}
+
+/* Tab bar */
+.tabs {
+  display: flex; background: var(--card);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 57px; z-index: 99;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 12px 16px;
+  font-size: 12px; font-weight: 700;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.tab .tab-icon { font-size: 14px; margin-right: 4px; }
+
+/* Pages */
+.page { display: none; padding: 16px; flex-direction: column; gap: 16px; }
+.page.active { display: flex; }
+
+/* ===== HOME PAGE ===== */
+.welcome-card {
+  background: linear-gradient(135deg, #1a2535, #1c2a1c);
+  border: 1px solid rgba(88,166,255,0.2);
+  border-radius: 16px; padding: 20px;
+  position: relative; overflow: hidden;
+}
+.welcome-card::before {
+  content: '🇬🇧';
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%); font-size: 48px; opacity: .15;
+}
+.welcome-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.welcome-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.streak {
+  margin-top: 14px; display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--orange);
+}
+
+.section-title {
+  font-size: 13px; font-weight: 800; color: var(--muted);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;
+}
+
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.menu-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 14px;
+  cursor: pointer; transition: all .2s; text-decoration: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.menu-item:hover { border-color: rgba(88,166,255,0.3); transform: translateY(-2px); }
+.menu-icon { font-size: 28px; }
+.menu-name { font-size: 13px; font-weight: 800; }
+.menu-desc { font-size: 11px; color: var(--muted); }
+.menu-item.blue { border-top: 3px solid var(--blue); }
+.menu-item.green { border-top: 3px solid var(--green); }
+.menu-item.purple { border-top: 3px solid var(--purple); }
+.menu-item.pink { border-top: 3px solid var(--pink); }
+
+/* Progress bars */
+.progress-section { display: flex; flex-direction: column; gap: 10px; }
+.prog-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.prog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.prog-name { font-size: 13px; font-weight: 700; }
+.prog-val { font-size: 12px; font-weight: 700; color: var(--blue); }
+.prog-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+
+/* ===== FLASHCARD PAGE ===== */
+.flashcard-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.card-counter { font-size: 12px; color: var(--muted); font-weight: 700; }
+.flashcard {
+  width: 100%; background: var(--card);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 40px 24px; text-align: center; cursor: pointer;
+  position: relative; min-height: 200px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; transition: transform .1s;
+  user-select: none;
+}
+.flashcard:active { transform: scale(0.98); }
+.flashcard .word { font-size: 32px; font-weight: 900; }
+.flashcard .word.en { color: var(--blue); }
+.flashcard .word.uz { color: var(--green); }
+.flashcard .pronunciation { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.flashcard .hint { font-size: 12px; color: var(--muted); position: absolute; bottom: 16px; }
+.flashcard .translation { font-size: 20px; font-weight: 700; display: none; }
+.flashcard.flipped .translation { display: block; }
+.flashcard.flipped .word { opacity: .5; font-size: 20px; }
+
+.card-category {
+  display: inline-block; padding: 4px 12px;
+  background: rgba(88,166,255,0.1); border: 1px solid rgba(88,166,255,0.2);
+  border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--blue);
+}
+
+.card-actions { display: flex; gap: 10px; width: 100%; }
+.card-btn {
+  flex: 1; padding: 14px; border: none; border-radius: 12px;
+  font-family: var(--sans); font-size: 14px; font-weight: 800;
+  cursor: pointer; transition: all .2s;
+}
+.card-btn.knew { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+.card-btn.knew:hover { background: rgba(63,185,80,0.25); }
+.card-btn.learning { background: rgba(247,129,102,0.15); color: var(--orange); border: 1px solid rgba(247,129,102,0.3); }
+.card-btn.learning:hover { background: rgba(247,129,102,0.25); }
+.card-btn.next { background: rgba(88,166,255,0.15); color: var(--blue); border: 1px solid rgba(88,166,255,0.3); }
+
+.category-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.category-tabs::-webkit-scrollbar { display: none; }
+.cat-tab {
+  flex-shrink: 0; padding: 6px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .2s; color: var(--muted);
+}
+.cat-tab.active { background: rgba(88,166,255,0.15); border-color: rgba(88,166,255,0.4); color: var(--blue); }
+
+/* ===== QUIZ PAGE ===== */
+.quiz-wrap { display: flex; flex-direction: column; gap: 16px; }
+.quiz-progress { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); border-radius: 2px; transition: width .4s; }
+.quiz-score-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+.score-good { color: var(--green); }
+.score-bad { color: var(--orange); }
+
+.quiz-question {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px 20px; text-align: center;
+}
+.quiz-q-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+.quiz-q-word { font-size: 28px; font-weight: 900; color: var(--blue); }
+.quiz-q-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  padding: 14px 18px; background: var(--card);
+  border: 1.5px solid var(--border); border-radius: 12px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: all .2s; text-align: left;
+  display: flex; align-items: center; gap: 10px;
+}
+.quiz-option:hover { border-color: rgba(88,166,255,0.4); background: rgba(88,166,255,0.05); }
+.quiz-option.correct { border-color: var(--green); background: rgba(63,185,80,0.1); color: var(--green); }
+.quiz-option.wrong { border-color: var(--orange); background: rgba(247,129,102,0.1); color: var(--orange); }
+.quiz-option.disabled { pointer-events: none; opacity: .5; }
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(255,255,255,0.06); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+
+.quiz-next {
+  padding: 14px; background: linear-gradient(135deg, var(--blue), var(--purple));
+  border: none; border-radius: 12px; color: #fff;
+  font-family: var(--sans); font-size: 15px; font-weight: 800;
+  cursor: pointer; display: none; transition: opacity .2s;
+}
+.quiz-next:hover { opacity: .9; }
+
+/* Quiz result */
+.quiz-result {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px 24px; text-align: center;
+  display: none; flex-direction: column; gap: 16px; align-items: center;
+}
+.result-emoji { font-size: 64px; }
+.result-title { font-size: 22px; font-weight: 900; }
+.result-score { font-size: 48px; font-weight: 900; color: var(--blue); }
+.result-sub { font-size: 14px; color: var(--muted); }
+.retry-btn {
+  padding: 14px 32px; background: linear-gradient(135deg, var(--blue), var(--purple));
+  border: none; border-radius: 12px; color: #fff;
+  font-family: var(--sans); font-size: 15px; font-weight: 800; cursor: pointer;
+}
+
+/* ===== GRAMMAR PAGE ===== */
+.grammar-list { display: flex; flex-direction: column; gap: 10px; }
+.grammar-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; cursor: pointer;
+}
+.grammar-header {
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+}
+.grammar-title-wrap { display: flex; align-items: center; gap: 10px; }
+.grammar-icon { font-size: 20px; }
+.grammar-title { font-size: 14px; font-weight: 800; }
+.grammar-level {
+  font-size: 10px; padding: 2px 8px; border-radius: 10px;
+  font-weight: 700;
+}
+.grammar-level.a1 { background: rgba(63,185,80,0.15); color: var(--green); }
+.grammar-level.a2 { background: rgba(88,166,255,0.15); color: var(--blue); }
+.grammar-arrow { color: var(--muted); transition: transform .3s; }
+.grammar-item.open .grammar-arrow { transform: rotate(90deg); }
+.grammar-body {
+  display: none; padding: 0 16px 16px; border-top: 1px solid var(--border);
+}
+.grammar-item.open .grammar-body { display: block; }
+.grammar-rule {
+  font-size: 13px; line-height: 1.7; color: var(--muted); padding-top: 12px;
+}
+.grammar-example {
+  margin-top: 10px; background: rgba(88,166,255,0.06);
+  border-left: 3px solid var(--blue); padding: 10px 14px;
+  border-radius: 0 8px 8px 0; font-size: 13px;
+}
+.grammar-example .en { color: var(--blue); font-weight: 700; margin-bottom: 2px; }
+.grammar-example .uz { color: var(--muted); font-size: 12px; }
+
+/* ===== TRANSLATOR PAGE ===== */
+.translator-wrap { display: flex; flex-direction: column; gap: 12px; }
+.lang-switch-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.lang-badge {
+  flex: 1; padding: 10px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 10px;
+  text-align: center; font-size: 13px; font-weight: 700;
+}
+.switch-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(88,166,255,0.15); border: 1px solid rgba(88,166,255,0.3);
+  color: var(--blue); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .2s;
+}
+.switch-btn:hover { background: rgba(88,166,255,0.25); }
+
+.trans-input {
+  width: 100%; padding: 14px 16px; min-height: 100px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; color: var(--text); font-family: var(--sans);
+  font-size: 15px; resize: none; outline: none; line-height: 1.5;
+  font-weight: 500;
+}
+.trans-input:focus { border-color: rgba(88,166,255,0.4); }
+.trans-input::placeholder { color: var(--muted); }
+
+.trans-btn {
+  padding: 14px; background: linear-gradient(135deg, var(--blue), var(--purple));
+  border: none; border-radius: 12px; color: #fff;
+  font-family: var(--sans); font-size: 15px; font-weight: 800; cursor: pointer;
+  transition: opacity .2s;
+}
+.trans-btn:hover { opacity: .9; }
+.trans-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.trans-result {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; min-height: 60px;
+  font-size: 16px; font-weight: 600; line-height: 1.6;
+  display: none;
+}
+.trans-result.show { display: block; }
+.trans-result-label { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+
+.quick-words {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.quick-word {
+  padding: 6px 12px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 20px;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s;
+}
+.quick-word:hover { border-color: rgba(88,166,255,0.4); color: var(--blue); }
+
+/* Notification toast */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 20px;
+  font-size: 13px; font-weight: 700; z-index: 999;
+  transition: transform .3s; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.green { border-color: rgba(63,185,80,0.4); color: var(--green); }
+.toast.orange { border-color: rgba(247,129,102,0.4); color: var(--orange); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .8s linear infinite; display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <span class="e">E</span><span class="p">+</span><span class="rest"> English</span>
+  </div>
+  <div class="xp-badge">⭐ <span id="xpCount">0</span> XP</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('home')"><span class="tab-icon">🏠</span>Bosh</div>
+  <div class="tab" onclick="showPage('flash')"><span class="tab-icon">🃏</span>Kartalar</div>
+  <div class="tab" onclick="showPage('quiz')"><span class="tab-icon">🧠</span>Test</div>
+  <div class="tab" onclick="showPage('grammar')"><span class="tab-icon">📚</span>Grammatika</div>
+  <div class="tab" onclick="showPage('translate')"><span class="tab-icon">🌐</span>Tarjimon</div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="welcome-card">
+    <h2>Salom! 👋 Bugun o'rganamizmi?</h2>
+    <p>Ingliz tilini bosqichma-bosqich o'rganing — har kuni 10 daqiqa yetarli!</p>
+    <div class="streak">🔥 <span id="streakCount">1</span> kunlik seriya</div>
+  </div>
+
+  <div class="section-title">Bo'limlar</div>
+  <div class="menu-grid">
+    <div class="menu-item blue" onclick="showPage('flash')">
+      <div class="menu-icon">🃏</div>
+      <div class="menu-name">Flashcard</div>
+      <div class="menu-desc">So'zlarni yodlang</div>
+    </div>
+    <div class="menu-item green" onclick="showPage('quiz')">
+      <div class="menu-icon">🧠</div>
+      <div class="menu-name">Test</div>
+      <div class="menu-desc">Bilimni tekshiring</div>
+    </div>
+    <div class="menu-item purple" onclick="showPage('grammar')">
+      <div class="menu-icon">📚</div>
+      <div class="menu-name">Grammatika</div>
+      <div class="menu-desc">Qoidalarni o'rganing</div>
+    </div>
+    <div class="menu-item pink" onclick="showPage('translate')">
+      <div class="menu-icon">🌐</div>
+      <div class="menu-name">Tarjimon</div>
+      <div class="menu-desc">So'zlarni tarjima qiling</div>
+    </div>
+  </div>
+
+  <div class="section-title">Sizning progressingiz</div>
+  <div class="progress-section">
+    <div class="prog-item">
+      <div class="prog-header">
+        <span class="prog-name">🃏 O'rganilgan so'zlar</span>
+        <span class="prog-val" id="wordsLearned">0 / 100</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="wordsProg" style="width:0%;background:var(--blue)"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-header">
+        <span class="prog-name">🧠 Test natijalari</span>
+        <span class="prog-val" id="quizScore">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="quizProg" style="width:0%;background:var(--green)"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="page" id="page-flash">
+  <div class="flashcard-wrap">
+    <div class="category-tabs" id="catTabs">
+      <div class="cat-tab active" onclick="setCategory('all')">🌟 Hammasi</div>
+      <div class="cat-tab" onclick="setCategory('family')">👨‍👩‍👧 Oila</div>
+      <div class="cat-tab" onclick="setCategory('food')">🍎 Ovqat</div>
+      <div class="cat-tab" onclick="setCategory('colors')">🎨 Ranglar</div>
+      <div class="cat-tab" onclick="setCategory('numbers')">🔢 Sonlar</div>
+      <div class="cat-tab" onclick="setCategory('body')">💪 Tana</div>
+      <div class="cat-tab" onclick="setCategory('greet')">👋 Salomlashish</div>
+    </div>
+
+    <div class="card-counter" id="cardCounter">1 / 10</div>
+
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="card-category" id="cardCategory">Oila</div>
+      <div class="word en" id="cardWord">Mother</div>
+      <div class="pronunciation" id="cardPron">/ˈmʌðər/</div>
+      <div class="translation" id="cardTranslation">Ona</div>
+      <div class="hint">👆 Bosib tarjimasini ko'ring</div>
+    </div>
+
+    <div class="card-actions">
+      <button class="card-btn learning" onclick="markCard(false)">😅 Bilmadim</button>
+      <button class="card-btn next" onclick="nextCard()">→ Keyingi</button>
+      <button class="card-btn knew" onclick="markCard(true)">✓ Bildim!</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="quiz-wrap" id="quizWrap">
+    <div>
+      <div class="quiz-score-row">
+        <span>Savol <span id="qNum">1</span>/10</span>
+        <span><span class="score-good">✓ <span id="correctCount">0</span></span> &nbsp; <span class="score-bad">✗ <span id="wrongCount">0</span></span></span>
+      </div>
+      <div style="margin-top:8px">
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-label">O'ZBEK TILIDAN INGLIZGA</div>
+      <div class="quiz-q-word" id="quizWord">Ona</div>
+      <div class="quiz-q-sub">Inglizcha tarjimasini tanlang</div>
+    </div>
+
+    <div class="quiz-options" id="quizOptions"></div>
+    <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Keyingi savol →</button>
+  </div>
+
+  <div class="quiz-result" id="quizResult">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-title" id="resultTitle">Zo'r!</div>
+    <div class="result-score" id="resultScoreText">8/10</div>
+    <div class="result-sub" id="resultSub">Siz juda yaxshi o'qidingiz!</div>
+    <button class="retry-btn" onclick="restartQuiz()">🔄 Qayta boshlash</button>
+  </div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="page" id="page-grammar">
+  <div class="grammar-list" id="grammarList"></div>
+</div>
+
+<!-- TRANSLATOR -->
+<div class="page" id="page-translate">
+  <div class="translator-wrap">
+    <div class="lang-switch-row">
+      <div class="lang-badge" id="fromLang">🇺🇿 O'zbekcha</div>
+      <button class="switch-btn" onclick="switchLang()">⇄</button>
+      <div class="lang-badge" id="toLang">🇬🇧 Inglizcha</div>
+    </div>
+
+    <textarea class="trans-input" id="transInput" placeholder="So'z yoki gap yozing..." rows="4"></textarea>
+
+    <div class="section-title">Tez tarjima</div>
+    <div class="quick-words" id="quickWords"></div>
+
+    <button class="trans-btn" id="transBtn" onclick="translate()">🌐 Tarjima qilish</button>
+
+    <div class="trans-result" id="transResult">
+      <div class="trans-result-label">TARJIMA</div>
+      <div id="transText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const WORDS = [
+  { en:'Mother', uz:'Ona', pron:'/ˈmʌðər/', cat:'family' },
+  { en:'Father', uz:'Ota', pron:'/ˈfɑːðər/', cat:'family' },
+  { en:'Brother', uz:'Aka/Uka', pron:'/ˈbrʌðər/', cat:'family' },
+  { en:'Sister', uz:'Opa/Singil', pron:'/ˈsɪstər/', cat:'family' },
+  { en:'Child', uz:'Bola', pron:'/tʃaɪld/', cat:'family' },
+  { en:'Apple', uz:'Olma', pron:'/ˈæpəl/', cat:'food' },
+  { en:'Bread', uz:'Non', pron:'/bred/', cat:'food' },
+  { en:'Water', uz:'Suv', pron:'/ˈwɔːtər/', cat:'food' },
+  { en:'Milk', uz:'Sut', pron:'/mɪlk/', cat:'food' },
+  { en:'Egg', uz:'Tuxum', pron:'/eɡ/', cat:'food' },
+  { en:'Rice', uz:'Guruch', pron:'/raɪs/', cat:'food' },
+  { en:'Red', uz:'Qizil', pron:'/red/', cat:'colors' },
+  { en:'Blue', uz:'Ko\'k', pron:'/bluː/', cat:'colors' },
+  { en:'Green', uz:'Yashil', pron:'/ɡriːn/', cat:'colors' },
+  { en:'Yellow', uz:'Sariq', pron:'/ˈjeloʊ/', cat:'colors' },
+  { en:'White', uz:'Oq', pron:'/waɪt/', cat:'colors' },
+  { en:'Black', uz:'Qora', pron:'/blæk/', cat:'colors' },
+  { en:'One', uz:'Bir', pron:'/wʌn/', cat:'numbers' },
+  { en:'Two', uz:'Ikki', pron:'/tuː/', cat:'numbers' },
+  { en:'Three', uz:'Uch', pron:'/θriː/', cat:'numbers' },
+  { en:'Four', uz:'To\'rt', pron:'/fɔːr/', cat:'numbers' },
+  { en:'Five', uz:'Besh', pron:'/faɪv/', cat:'numbers' },
+  { en:'Ten', uz:'O\'n', pron:'/ten/', cat:'numbers' },
+  { en:'Head', uz:'Bosh', pron:'/hed/', cat:'body' },
+  { en:'Eye', uz:'Ko\'z', pron:'/aɪ/', cat:'body' },
+  { en:'Nose', uz:'Burun', pron:'/noʊz/', cat:'body' },
+  { en:'Hand', uz:'Qo\'l', pron:'/hænd/', cat:'body' },
+  { en:'Foot', uz:'Oyoq', pron:'/fʊt/', cat:'body' },
+  { en:'Hello', uz:'Salom', pron:'/həˈloʊ/', cat:'greet' },
+  { en:'Thank you', uz:'Rahmat', pron:'/θæŋk juː/', cat:'greet' },
+  { en:'Please', uz:'Iltimos', pron:'/pliːz/', cat:'greet' },
+  { en:'Sorry', uz:'Kechirasiz', pron:'/ˈsɒri/', cat:'greet' },
+  { en:'Goodbye', uz:'Xayr', pron:'/ˌɡʊdˈbaɪ/', cat:'greet' },
+  { en:'Yes', uz:'Ha', pron:'/jes/', cat:'greet' },
+  { en:'No', uz:'Yo\'q', pron:'/noʊ/', cat:'greet' },
+];
+
+const GRAMMAR = [
+  {
+    icon:'📌', title:'To be (am/is/are)', level:'a1',
+    rule:'Inglizcha "bo\'lmoq" fe\'li 3 xil: I AM, He/She/It IS, We/You/They ARE. Bu fe\'l kishining holati yoki kimligini bildiradi.',
+    examples:[
+      { en:'I am a student.', uz:'Men o\'quvchiman.' },
+      { en:'She is happy.', uz:'U xursand.' },
+      { en:'They are friends.', uz:'Ular do\'st.' },
+    ]
+  },
+  {
+    icon:'❓', title:'Savol tuzish (Yes/No)', level:'a1',
+    rule:'Yes/No savol tuzish uchun fe\'lni gapning boshiga qo\'yamiz: Am/Is/Are + egа + ...',
+    examples:[
+      { en:'Are you a student?', uz:'Siz o\'quvchimisiz?' },
+      { en:'Is she at home?', uz:'U uyda mi?' },
+    ]
+  },
+  {
+    icon:'🔢', title:'Ko\'plik (-s, -es)', level:'a1',
+    rule:'Ko\'plikni bildirish uchun so\'z oxiriga -s yoki -es qo\'shamiz. -s, -x, -ch, -sh bilan tugasa -es qo\'shamiz.',
+    examples:[
+      { en:'One apple → Two apples', uz:'Bir olma → Ikki olma' },
+      { en:'One box → Two boxes', uz:'Bir quti → Ikki quti' },
+    ]
+  },
+  {
+    icon:'⏰', title:'Hozirgi zamon (Present Simple)', level:'a1',
+    rule:'Har doim takrorlanadigan ishlar uchun ishlatiladi. He/She/It bilan fe\'l oxiriga -s qo\'shamiz.',
+    examples:[
+      { en:'I eat rice every day.', uz:'Men har kuni guruch yeyman.' },
+      { en:'She drinks milk.', uz:'U sut ichadi.' },
+    ]
+  },
+  {
+    icon:'🚫', title:'Inkor (don\'t / doesn\'t)', level:'a1',
+    rule:'Inkor gaplar uchun don\'t (I/you/we/they) yoki doesn\'t (he/she/it) ishlatamiz.',
+    examples:[
+      { en:'I don\'t like coffee.', uz:'Men kofe yoqtirmayman.' },
+      { en:'She doesn\'t speak English.', uz:'U inglizcha gapirmaydi.' },
+    ]
+  },
+  {
+    icon:'📍', title:'Artikl (a, an, the)', level:'a1',
+    rule:'"a" — noma\'lum narsa uchun. "an" — unli harf bilan boshlanadigan so\'z oldidan. "the" — ma\'lum narsa uchun.',
+    examples:[
+      { en:'I have a cat.', uz:'Menda bir mushuk bor.' },
+      { en:'An apple a day.', uz:'Kuniga bir olma.' },
+      { en:'The sun is hot.', uz:'Quyosh issiq.' },
+    ]
+  },
+  {
+    icon:'👉', title:'Olmoshlar (I, you, he...)', level:'a1',
+    rule:'I=Men, You=Siz/Sen, He=U(erkak), She=U(ayol), It=U(narsa), We=Biz, They=Ular',
+    examples:[
+      { en:'I am Javohir.', uz:'Men Javohirman.' },
+      { en:'He is my brother.', uz:'U mening akam.' },
+    ]
+  },
+  {
+    icon:'🏠', title:'Egalik (my, your, his...)', level:'a2',
+    rule:'My=mening, Your=sizning, His=uning(erkak), Her=uning(ayol), Our=bizning, Their=ularning',
+    examples:[
+      { en:'This is my book.', uz:'Bu mening kitobim.' },
+      { en:'Her name is Sara.', uz:'Uning ismi Sara.' },
+    ]
+  },
+];
+
+// Simple translation dictionary
+const DICT_UZ_EN = {
+  'salom':'Hello','xayr':'Goodbye','rahmat':'Thank you','iltimos':'Please',
+  'ha':'Yes','yoq':'No','men':'I','sen':'You','u':'He/She',
+  'biz':'We','ular':'They','ona':'Mother','ota':'Father',
+  'aka':'Brother','opa':'Sister','bola':'Child','uy':'House',
+  'kitob':'Book','qalam':'Pen','maktab':'School','do\'st':'Friend',
+  'suv':'Water','non':'Bread','olma':'Apple','sut':'Milk',
+  'qizil':'Red','yashil':'Green','ko\'k':'Blue','sariq':'Yellow',
+  'oq':'White','qora':'Black','bir':'One','ikki':'Two','uch':'Three',
+  'to\'rt':'Four','besh':'Five','o\'n':'Ten','bosh':'Head',
+  'ko\'z':'Eye','burun':'Nose','qo\'l':'Hand','oyoq':'Foot',
+  'yaxshi':'Good','yomon':'Bad','katta':'Big','kichik':'Small',
+  'issiq':'Hot','sovuq':'Cold','tez':'Fast','sekin':'Slow',
+};
+const DICT_EN_UZ = Object.fromEntries(Object.entries(DICT_UZ_EN).map(([k,v])=>[v.toLowerCase(),k]));
+
+// ===== STATE =====
+let xp = parseInt(localStorage.getItem('xp')||'0');
+let wordsLearned = parseInt(localStorage.getItem('wl')||'0');
+let totalCorrect = parseInt(localStorage.getItem('tc')||'0');
+let totalQuizzes = parseInt(localStorage.getItem('tq')||'0');
+let currentCategory = 'all';
+let filteredWords = [...WORDS];
+let cardIndex = 0;
+let cardFlipped = false;
+let quizWords = [];
+let quizIndex = 0;
+let qCorrect = 0;
+let qWrong = 0;
+let answered = false;
+let langMode = 'uz-en'; // uz-en or en-uz
+
+// ===== UI HELPERS =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const map = {home:0,flash:1,quiz:2,grammar:3,translate:4};
+  tabs[map[id]].classList.add('active');
+  if(id==='quiz') initQuiz();
+}
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=>t.className='toast', 2000);
+}
+
+function addXP(amount) {
+  xp += amount;
+  localStorage.setItem('xp', xp);
+  document.getElementById('xpCount').textContent = xp;
+}
+
+function updateHomeStats() {
+  document.getElementById('xpCount').textContent = xp;
+  document.getElementById('wordsLearned').textContent = wordsLearned + ' / ' + WORDS.length;
+  document.getElementById('wordsProg').style.width = (wordsLearned/WORDS.length*100) + '%';
+  const pct = totalQuizzes > 0 ? Math.round(totalCorrect/totalQuizzes*100) : 0;
+  document.getElementById('quizScore').textContent = pct + '%';
+  document.getElementById('quizProg').style.width = pct + '%';
+}
+
+// ===== FLASHCARDS =====
+function setCategory(cat) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  filteredWords = cat==='all' ? [...WORDS] : WORDS.filter(w=>w.cat===cat);
+  filteredWords = filteredWords.sort(()=>Math.random()-.5);
+  cardIndex = 0;
+  cardFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  if(!filteredWords.length) return;
+  const w = filteredWords[cardIndex % filteredWords.length];
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  cardFlipped = false;
+  document.getElementById('cardWord').textContent = w.en;
+  document.getElementById('cardPron').textContent = w.pron;
+  document.getElementById('cardTranslation').textContent = w.uz;
+  const catNames = {family:'👨‍👩‍👧 Oila',food:'🍎 Ovqat',colors:'🎨 Ranglar',numbers:'🔢 Sonlar',body:'💪 Tana',greet:'👋 Salomlashish'};
+  document.getElementById('cardCategory').textContent = catNames[w.cat] || '🌟 Umumiy';
+  document.getElementById('cardCounter').textContent = (cardIndex+1) + ' / ' + filteredWords.length;
+}
+
+function flipCard() {
+  const card = document.getElementById('flashcard');
+  cardFlipped = !cardFlipped;
+  card.classList.toggle('flipped', cardFlipped);
+}
+
+function markCard(knew) {
+  if(knew) {
+    wordsLearned = Math.min(WORDS.length, wordsLearned+1);
+    localStorage.setItem('wl', wordsLearned);
+    addXP(5);
+    showToast('✓ +5 XP! Zo\'r!', 'green');
+  } else {
+    showToast('😅 Keyingi safar bilasiz!', 'orange');
+  }
+  nextCard();
+  updateHomeStats();
+}
+
+function nextCard() {
+  cardIndex = (cardIndex+1) % filteredWords.length;
+  renderCard();
+}
+
+// ===== QUIZ =====
+function initQuiz() {
+  quizWords = [...WORDS].sort(()=>Math.random()-.5).slice(0,10);
+  quizIndex = 0; qCorrect = 0; qWrong = 0; answered = false;
+  document.getElementById('quizWrap').style.display = 'flex';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(quizIndex >= quizWords.length) { showResult(); return; }
+  answered = false;
+  const w = quizWords[quizIndex];
+  document.getElementById('qNum').textContent = quizIndex+1;
+  document.getElementById('correctCount').textContent = qCorrect;
+  document.getElementById('wrongCount').textContent = qWrong;
+  document.getElementById('quizProgBar').style.width = (quizIndex/10*100)+'%';
+  document.getElementById('quizWord').textContent = w.uz;
+  document.getElementById('quizNext').style.display = 'none';
+
+  // Generate options
+  const wrong = WORDS.filter(x=>x.en!==w.en).sort(()=>Math.random()-.5).slice(0,3);
+  const options = [...wrong, w].sort(()=>Math.random()-.5);
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizOptions').innerHTML = options.map((o,i)=>`
+    <div class="quiz-option" onclick="checkAnswer(this,'${o.en}','${w.en}')">
+      <div class="opt-letter">${letters[i]}</div>
+      <span>${o.en}</span>
+    </div>
+  `).join('');
+}
+
+function checkAnswer(el, selected, correct) {
+  if(answered) return;
+  answered = true;
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.classList.add('disabled'));
+
+  if(selected === correct) {
+    el.classList.add('correct');
+    qCorrect++;
+    totalCorrect++;
+    addXP(10);
+    showToast('✓ To\'g\'ri! +10 XP', 'green');
+  } else {
+    el.classList.add('wrong');
+    qWrong++;
+    // Show correct
+    opts.forEach(o => {
+      if(o.querySelector('span').textContent === correct) o.classList.add('correct');
+    });
+    showToast('✗ Noto\'g\'ri!', 'orange');
+  }
+  totalQuizzes++;
+  localStorage.setItem('tc', totalCorrect);
+  localStorage.setItem('tq', totalQuizzes);
+  document.getElementById('quizNext').style.display = 'block';
+  updateHomeStats();
+}
+
+function nextQuestion() {
+  quizIndex++;
+  renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizWrap').style.display = 'none';
+  const res = document.getElementById('quizResult');
+  res.style.display = 'flex';
+  const pct = Math.round(qCorrect/10*100);
+  document.getElementById('resultScoreText').textContent = qCorrect + '/10';
+  if(pct>=80){ document.getElementById('resultEmoji').textContent='🏆'; document.getElementById('resultTitle').textContent='Ajoyib!'; document.getElementById('resultSub').textContent='Siz juda yaxshi bilasiz!'; }
+  else if(pct>=50){ document.getElementById('resultEmoji').textContent='👍'; document.getElementById('resultTitle').textContent='Yaxshi!'; document.getElementById('resultSub').textContent='Yana bir oz mashq qiling!'; }
+  else{ document.getElementById('resultEmoji').textContent='💪'; document.getElementById('resultTitle').textContent='Davom eting!'; document.getElementById('resultSub').textContent='Flashcardlarni ko\'proq o\'rganing!'; }
+  addXP(qCorrect * 5);
+}
+
+function restartQuiz() { initQuiz(); }
+
+// ===== GRAMMAR =====
+function renderGrammar() {
+  document.getElementById('grammarList').innerHTML = GRAMMAR.map((g,i)=>`
+    <div class="grammar-item" id="gram${i}">
+      <div class="grammar-header" onclick="toggleGrammar(${i})">
+        <div class="grammar-title-wrap">
+          <span class="grammar-icon">${g.icon}</span>
+          <div>
+            <div class="grammar-title">${g.title}</div>
+            <span class="grammar-level ${g.level}">${g.level.toUpperCase()}</span>
+          </div>
+        </div>
+        <span class="grammar-arrow">›</span>
+      </div>
+      <div class="grammar-body">
+        <div class="grammar-rule">${g.rule}</div>
+        ${g.examples.map(e=>`
+          <div class="grammar-example">
+            <div class="en">${e.en}</div>
+            <div class="uz">${e.uz}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleGrammar(i) {
+  const el = document.getElementById('gram'+i);
+  el.classList.toggle('open');
+  if(el.classList.contains('open')) addXP(2);
+}
+
+// ===== TRANSLATOR =====
+function switchLang() {
+  langMode = langMode === 'uz-en' ? 'en-uz' : 'uz-en';
+  document.getElementById('fromLang').textContent = langMode==='uz-en' ? '🇺🇿 O\'zbekcha' : '🇬🇧 Inglizcha';
+  document.getElementById('toLang').textContent = langMode==='uz-en' ? '🇬🇧 Inglizcha' : '🇺🇿 O\'zbekcha';
+  document.getElementById('transInput').placeholder = langMode==='uz-en' ? 'O\'zbekcha yozing...' : 'English yozing...';
+  document.getElementById('transResult').classList.remove('show');
+  renderQuickWords();
+}
+
+function translate() {
+  const input = document.getElementById('transInput').value.trim().toLowerCase();
+  if(!input) { showToast('Biror narsa yozing!', 'orange'); return; }
+
+  const dict = langMode==='uz-en' ? DICT_UZ_EN : DICT_EN_UZ;
+  const result = dict[input] || dict[input.replace(/'/g,"'")] ;
+
+  const btn = document.getElementById('transBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Tarjima qilinmoqda...';
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.textContent = '🌐 Tarjima qilish';
+    const resEl = document.getElementById('transResult');
+    const txtEl = document.getElementById('transText');
+
+    if(result) {
+      txtEl.textContent = result;
+      resEl.classList.add('show');
+      addXP(2);
+    } else {
+      // Try word by word
+      const words = input.split(' ');
+      const translated = words.map(w => dict[w] || w).join(' ');
+      txtEl.textContent = translated;
+      resEl.classList.add('show');
+      addXP(1);
+    }
+  }, 500);
+}
+
+function renderQuickWords() {
+  const words = langMode==='uz-en'
+    ? ['Salom','Rahmat','Ha','Yoq','Olma','Suv','Ona','Ota','Kitob','Do\'st']
+    : ['Hello','Thank you','Yes','No','Apple','Water','Mother','Father','Book','Friend'];
+  document.getElementById('quickWords').innerHTML = words.map(w=>`
+    <div class="quick-word" onclick="quickTranslate('${w}')">${w}</div>
+  `).join('');
+}
+
+function quickTranslate(word) {
+  document.getElementById('transInput').value = word;
+  translate();
+}
+
+// ===== INIT =====
+updateHomeStats();
+renderCard();
+renderGrammar();
+renderQuickWords();
+document.getElementById('streakCount').textContent = localStorage.getItem('streak')||'1';
+
+// Save streak
+const today = new Date().toDateString();
+if(localStorage.getItem('lastDay') !== today) {
+  localStorage.setItem('lastDay', today);
+  const s = parseInt(localStorage.getItem('streak')||'0')+1;
+  localStorage.setItem('streak', s);
+  document.getElementById('streakCount').textContent = s;
+}
+</script>
+</body>
+</html>
